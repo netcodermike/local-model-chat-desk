@@ -9,6 +9,7 @@ Chat with installed Ollama models through a localhost-only server, with conversa
 - Installed-model discovery
 - Real local Ollama chat with conversation history
 - Same-origin loopback proxy and JSON export
+- Stop waiting for a reply or clear a conversation while a request is pending
 
 ## Requirements
 

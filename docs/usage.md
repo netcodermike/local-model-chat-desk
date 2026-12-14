@@ -10,6 +10,8 @@ Install Ollama and pull a model using its official instructions. Start Ollama, r
 2. Real local Ollama chat with conversation history.
 3. Same-origin loopback proxy and JSON export.
 
+Select **Stop waiting** to return to the last completed turn. If the message box is empty, its unsent draft is restored there. The local model may finish generating in the background. **Clear conversation** also discards a pending reply, so it cannot reappear in the cleared transcript.
+
 ## Validation and troubleshooting
 
 Run the commands in the README. Invalid inputs produce explicit errors rather than silently changing the requested operation. Browser audio requires a user gesture; microphone apps require HTTPS or localhost and permission. For file tools, supply supported input formats and writable output directories.

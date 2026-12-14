@@ -5,7 +5,17 @@ from core import validate,request
 class Handler(SimpleHTTPRequestHandler):
  def __init__(self,*a,**k):super().__init__(*a,directory=str(Path(__file__).parent),**k)
  def reply(self,code,data):
-  body=json.dumps(data).encode();self.send_response(code);self.send_header('Content-Type','application/json');self.send_header('Cache-Control','no-store');self.send_header('Content-Length',str(len(body)));self.end_headers();self.wfile.write(body)
+  body=json.dumps(data).encode()
+  try:
+   self.send_response(code)
+   self.send_header('Content-Type','application/json')
+   self.send_header('Cache-Control','no-store')
+   self.send_header('Content-Length',str(len(body)))
+   self.end_headers()
+   self.wfile.write(body)
+  except ConnectionError:
+   # The browser can stop waiting while Ollama is still preparing a reply.
+   return
  def do_GET(self):
   if self.path=='/api/models':
    try:self.reply(200,request('tags'))
